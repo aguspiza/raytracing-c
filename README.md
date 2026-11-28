@@ -70,4 +70,16 @@ gcc 15.2 `-O3 -march=native`, median of 3 runs. Peak RAM is sampled every 5 ms.
 
 Laid out the same way, the three take the same time: the gap to the original
 Nim port is in the data layout, not the language (see raytracing-goose's README).
-A full build takes 0.55 s.
+
+## Compile time
+
+A full build from source, WSL2 (Ubuntu 24.04) on the same machine, gcc 13.3
+and Nim 2.2.12, median of 3 runs. Peak RAM is that of the largest process in
+the build (`/usr/bin/time -f %M`).
+
+| Build                                         | Wall time | Compiler peak RAM |
+| --------------------------------------------- | --------- | ----------------- |
+| C, gcc `-O3 -fopenmp`                         | 0.57 s    | 43 MB             |
+| C, gcc `-O3`, no OpenMP                       | 0.50 s    | 43 MB             |
+| Goose, emit C and gcc `-O3`                   | 1.03 s    | 60 MB             |
+| Nim `optimized`, `-f` (flags in config.nims)  | 2.49 s    | 91 MB             |
